@@ -1,0 +1,27 @@
+# Dependencies & build
+node_modules/
+dist/
+build/
+.next/
+out/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Python (if used later)
+.venv/
+__pycache__/
+*.pyc
+
+# Cursor — keep skills/rules; ignore local agent state if present
+.cursor/projects/
+.cursor/**/*.log

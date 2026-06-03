@@ -1,0 +1,14 @@
+---
+alwaysApply: true
+---
+
+<!-- SPECKIT START -->
+Tech stack is fixed in `.specify/memory/constitution.md` (Vite 6, TypeScript, vanilla HTML/CSS, JSON content, GitHub Pages).
+
+For architecture, project structure, and implementation phases, read:
+`specs/001-personal-portfolio/plan.md`
+
+Feature spec and data model:
+- `specs/001-personal-portfolio/spec.md`
+- `specs/001-personal-portfolio/data-model.md`
+<!-- SPECKIT END -->

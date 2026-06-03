@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ArunKumar/portfolio/content-schema.json",
+  "title": "PortfolioContent",
+  "description": "JSON Schema for ArunKumar portfolio content files (v1)",
+  "definitions": {
+    "LinkItem": {
+      "type": "object",
+      "required": ["label", "url"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "icon": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "ContactLinks": {
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "github": { "type": "string", "format": "uri" },
+        "linkedin": { "type": "string", "format": "uri" },
+        "other": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/LinkItem" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Profile": {
+      "type": "object",
+      "required": ["name", "tagline", "bio", "contact"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "tagline": { "type": "string", "minLength": 1 },
+        "bio": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "location": { "type": "string" },
+        "avatar": { "type": "string" },
+        "contact": { "$ref": "#/definitions/ContactLinks" }
+      },
+      "additionalProperties": false
+    },
+    "SkillCategory": {
+      "type": "object",
+      "required": ["name", "items"],
+      "properties": {
+        "name": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Skills": {
+      "type": "object",
+      "required": ["categories"],
+      "properties": {
+        "categories": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/SkillCategory" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Project": {
+      "type": "object",
+      "required": ["id", "title", "summary", "technologies"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "technologies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "maxItems": 8
+        },
+        "image": { "type": "string" },
+        "repoUrl": { "type": "string", "format": "uri" },
+        "demoUrl": { "type": "string", "format": "uri" },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "Projects": {
+      "type": "object",
+      "required": ["projects"],
+      "properties": {
+        "projects": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Project" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
