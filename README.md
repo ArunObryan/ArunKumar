@@ -1,6 +1,18 @@
 # ArunKumar
 
-Personal site and portfolio work, built with **Spec-Driven Development** using [GitHub Spec Kit](https://github.com/github/spec-kit).
+Personal portfolio site, built with **Spec-Driven Development** using [GitHub Spec Kit](https://github.com/github/spec-kit).
+
+## Tech stack (locked)
+
+| Layer | Technology |
+|-------|------------|
+| Build | Vite 6 + TypeScript 5 |
+| UI | HTML5, CSS3 (design tokens, no CSS framework) |
+| Content | JSON in `src/content/` |
+| Deploy | GitHub Pages → `dist/` |
+| Tests | Vitest (unit), Playwright (e2e) |
+
+Architecture and folder layout: [specs/001-personal-portfolio/plan.md](specs/001-personal-portfolio/plan.md).
 
 ## Spec-Driven workflow
 
@@ -36,11 +48,14 @@ Example first prompt after setup:
 │   ├── templates/          # spec, plan, tasks templates
 │   ├── scripts/bash/       # Feature scaffolding scripts
 │   └── workflows/          # Automation workflows
-└── specs/                  # One folder per feature (created by /speckit-specify)
-    └── NNN-feature-name/
-        ├── spec.md
-        ├── plan.md
-        └── tasks.md
+├── specs/
+│   └── 001-personal-portfolio/   # Active feature
+│       ├── spec.md
+│       ├── plan.md               # Architecture (current)
+│       ├── data-model.md
+│       ├── research.md
+│       └── quickstart.md
+└── src/                          # Created during /speckit-implement
 ```
 
 ## CLI (optional)

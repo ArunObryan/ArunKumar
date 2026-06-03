@@ -8,7 +8,7 @@ Every feature starts in `specs/NNN-feature-name/` with `spec.md` (what/why) befo
 
 ### II. Simplicity (YAGNI)
 
-Prefer the smallest stack that meets requirements. Avoid frameworks and dependencies unless the spec or plan justifies them. Personal portfolio content should stay easy to edit (Markdown or structured data over heavy CMS unless specified).
+Prefer the smallest stack that meets requirements. Avoid frameworks and dependencies unless the spec or plan justifies them. Personal portfolio content should stay easy to edit (JSON content files over a CMS).
 
 ### III. Quality & Accessibility
 
@@ -18,20 +18,35 @@ Prefer the smallest stack that meets requirements. Avoid frameworks and dependen
 
 ### IV. Test Where It Matters
 
-- Unit tests for non-trivial logic (parsing, utilities, build scripts).
-- Integration or smoke tests for critical user journeys (home loads, contact/navigation works) when a test runner is introduced.
+- Unit tests for non-trivial logic (content loaders, utilities).
+- E2E smoke tests for critical journeys (page loads, navigation, contact link) via Playwright.
 - No tests required for purely static copy changes unless behavior changes.
 
 ### V. Version Control & Documentation
 
 - Specs, plans, and tasks live in-repo and update in the same PR as code when scope changes.
-- README and `quickstart.md` (when present) stay accurate for how to run and deploy the project.
+- README and `quickstart.md` stay accurate for how to run and deploy the project.
 
-## Technology Constraints
+## Technology Stack (Fixed)
 
-- Default target: static or lightweight site (HTML/CSS/JS, or a minimal framework chosen in `plan.md`).
-- Secrets never committed (API keys, tokens, `.env` with credentials).
-- License and attribution preserved for third-party assets.
+These choices apply to all features unless a future constitution amendment explicitly changes them.
+
+| Layer | Choice | Notes |
+|-------|--------|-------|
+| **Language** | TypeScript 5.x (strict) | No `any` without justification |
+| **Runtime** | None (static site) | No server, no database in v1 |
+| **Build** | Vite 6 | Dev server, production bundle, asset hashing |
+| **UI** | HTML5 + CSS3 | Native CSS with design tokens; no React/Vue/Angular |
+| **Styling** | CSS custom properties + modular CSS files | No Tailwind/CSS-in-JS unless plan amends |
+| **Content** | JSON in `src/content/` | Profile, skills, projects; edited by hand |
+| **Package manager** | npm | Lockfile committed (`package-lock.json`) |
+| **Node** | 22 LTS | Documented in `.nvmrc` or `engines` in `package.json` |
+| **Unit tests** | Vitest | When logic exists |
+| **E2E tests** | Playwright | Smoke tests for deploy confidence |
+| **Lint / format** | ESLint + Prettier | TypeScript-aware rules |
+| **Deploy** | GitHub Pages | Static output from `npm run build` → `dist/` |
+
+**Explicitly out of scope for v1**: backend API, auth, CMS, analytics SDKs, CSS frameworks, SPA routers.
 
 ## Development Workflow
 
@@ -48,4 +63,4 @@ Feature branches: `NNN-short-feature-name` aligned with `specs/NNN-short-feature
 
 This constitution overrides ad-hoc choices in specs and plans when they conflict. Amendments require updating this file with version/date below and syncing dependent templates if principles change materially.
 
-**Version**: 1.0.0 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-03
+**Version**: 1.1.0 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-03
